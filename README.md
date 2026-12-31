@@ -3,6 +3,7 @@
 **Data Analytics & Data Engineering Undergraduate** | B.E. Computer Science & Engineering, Chandigarh University (Expected 2027)  
 Ambala, Haryana, India
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live%203D%20Site-DC2626?style=flat-square&logo=vercel&logoColor=white)](https://tushar-srivastava-portfolio.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-tushar--srivastava--da-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tushar-srivastava-da)
 [![Email](https://img.shields.io/badge/Email-tushsrivastava45%40gmail.com-DC2626?style=flat-square&logo=gmail&logoColor=white)](mailto:tushsrivastava45@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Tushar--Git45-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Tushar-Git45)
