@@ -19,6 +19,9 @@ export default function Footer() {
               {item.label}
             </a>
           ))}
+          <a href={RESUME.resumePdfUrl} target="_blank" rel="noreferrer">
+            Resume
+          </a>
           <a href={RESUME.githubProfile} target="_blank" rel="noreferrer" aria-label="GitHub">
             <Github size={16} />
           </a>

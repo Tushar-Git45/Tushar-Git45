@@ -29,6 +29,8 @@ export const RESUME = {
   linkedin: 'https://www.linkedin.com/in/tushar-srivastava-da',
   githubProfile: 'https://github.com/Tushar-Git45',
   githubUsername: 'Tushar-Git45',
+  resumePdfUrl: './Tushar_Srivastava_Resume.pdf',
+  resumeFileName: 'Tushar_Srivastava_Resume.pdf',
   summary:
     'Computer Science undergraduate (2027) with hands-on experience in data analytics, SQL-based data extraction, Python-driven ETL pipelines, and data quality monitoring. Skilled in Python, SQL, Pandas, NumPy, Power BI, and Excel, with practical experience in data validation, anomaly detection, dashboard development, and workflow automation. Experienced in transforming raw datasets into structured, analysis-ready data and building reliable data workflows. Seeking entry-level opportunities in Data Analytics and Data Engineering.',
   education: {

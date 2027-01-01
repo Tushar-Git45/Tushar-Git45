@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Mail, Radio, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, FileText, Radio, Sparkles } from 'lucide-react';
 import { RESUME } from '../data/resume';
 
 interface HeroProps {
   onPulse: () => void;
+  onOpenResume: () => void;
+  onResumeDownload: () => void;
 }
 
-export default function Hero({ onPulse }: HeroProps) {
+export default function Hero({ onPulse, onOpenResume, onResumeDownload }: HeroProps) {
   return (
     <section id="hero" className="hero">
       <div className="container hero-grid">
@@ -63,16 +65,16 @@ export default function Hero({ onPulse }: HeroProps) {
             <a href="#projects" className="btn btn-primary" onClick={onPulse}>
               Explore Projects <ArrowRight size={17} />
             </a>
-            <a href="#contact" className="btn btn-secondary">
-              <Mail size={16} /> Get In Touch
-            </a>
+            <button type="button" className="btn btn-secondary" onClick={onOpenResume}>
+              <FileText size={16} /> View Resume
+            </button>
             <a
-              href={RESUME.githubProfile}
-              target="_blank"
-              rel="noreferrer"
+              href={RESUME.resumePdfUrl}
+              download={RESUME.resumeFileName}
               className="btn btn-secondary"
+              onClick={onResumeDownload}
             >
-              <Github size={16} /> GitHub
+              <Download size={16} /> Download PDF
             </a>
           </motion.div>
 

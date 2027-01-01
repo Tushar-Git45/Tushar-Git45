@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Github, Linkedin, Menu, X } from 'lucide-react';
+import { FileText, Github, Linkedin, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, RESUME } from '../data/resume';
 
 interface NavbarProps {
   activeSection: string;
+  onOpenResume: () => void;
 }
 
-export default function Navbar({ activeSection }: NavbarProps) {
+export default function Navbar({ activeSection, onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -67,6 +68,13 @@ export default function Navbar({ activeSection }: NavbarProps) {
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm nav-resume-btn"
+              onClick={onOpenResume}
+            >
+              <FileText size={14} /> Resume
+            </button>
             <a
               href={RESUME.githubProfile}
               target="_blank"
@@ -119,6 +127,16 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              className="mobile-drawer-resume"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenResume();
+              }}
+            >
+              <FileText size={15} /> View / Download Resume
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>

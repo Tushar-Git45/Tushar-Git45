@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Copy,
+  Download,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -15,9 +17,10 @@ import Tilt3DCard from './Tilt3DCard';
 
 interface ContactSectionProps {
   onToast: (message: string) => void;
+  onOpenResume: () => void;
 }
 
-export default function ContactSection({ onToast }: ContactSectionProps) {
+export default function ContactSection({ onToast, onOpenResume }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -138,6 +141,37 @@ export default function ContactSection({ onToast }: ContactSectionProps) {
                         <div className="contact-row-label">Location</div>
                         <div className="contact-row-value">{RESUME.location}</div>
                       </div>
+                    </div>
+                  </div>
+
+                  <div className="contact-row resume-contact-row">
+                    <div className="contact-row-main">
+                      <span className="contact-row-icon">
+                        <FileText size={18} />
+                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="contact-row-label">Resume PDF</div>
+                        <div className="contact-row-value">{RESUME.resumeFileName}</div>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.45rem', flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={onOpenResume}
+                      >
+                        View
+                      </button>
+                      <a
+                        href={RESUME.resumePdfUrl}
+                        download={RESUME.resumeFileName}
+                        className="icon-btn"
+                        aria-label="Download resume PDF"
+                        title="Download PDF"
+                        onClick={() => onToast('Downloading resume PDF')}
+                      >
+                        <Download size={15} />
+                      </a>
                     </div>
                   </div>
 

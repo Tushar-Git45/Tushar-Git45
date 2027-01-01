@@ -13,10 +13,12 @@ import SkillsSection from './components/SkillsSection';
 import CertificationsSection from './components/CertificationsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import ResumeModal from './components/ResumeModal';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [pulseTrigger, setPulseTrigger] = useState<number>(0);
+  const [resumeOpen, setResumeOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((message: string) => {
@@ -60,18 +62,31 @@ export default function App() {
         <CursorGlow />
 
         <div className="content-layer">
-          <Navbar activeSection={activeSection} />
+          <Navbar activeSection={activeSection} onOpenResume={() => setResumeOpen(true)} />
           <main>
-            <Hero onPulse={() => setPulseTrigger((p) => p + 1)} />
+            <Hero
+              onPulse={() => setPulseTrigger((p) => p + 1)}
+              onOpenResume={() => setResumeOpen(true)}
+              onResumeDownload={() => showToast('Downloading resume PDF')}
+            />
             <AboutSection />
             <ExperienceSection />
             <ProjectsSection />
             <SkillsSection />
             <CertificationsSection />
-            <ContactSection onToast={showToast} />
+            <ContactSection
+              onToast={showToast}
+              onOpenResume={() => setResumeOpen(true)}
+            />
           </main>
           <Footer />
         </div>
+
+        <ResumeModal
+          open={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+          onDownload={() => showToast('Downloading resume PDF')}
+        />
 
         <AnimatePresence>
           {toast && (
