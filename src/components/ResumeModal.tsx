@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, ExternalLink, FileText, X } from 'lucide-react';
 import { RESUME } from '../data/resume';
@@ -10,9 +10,12 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ open, onClose, onDownload }: ResumeModalProps) {
+  const [viewMode, setViewMode] = useState<'sheet' | 'pdf'>('sheet');
+
   useEffect(() => {
     if (!open) return;
 
+    setViewMode('sheet');
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -27,6 +30,10 @@ export default function ResumeModal({ open, onClose, onDownload }: ResumeModalPr
     };
   }, [open, onClose]);
 
+  const datasentinel = RESUME.projects[0];
+  const transport = RESUME.projects[1];
+  const internship = RESUME.experience[0];
+
   return (
     <AnimatePresence>
       {open && (
@@ -38,15 +45,15 @@ export default function ResumeModal({ open, onClose, onDownload }: ResumeModalPr
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
             className="resume-modal"
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="resume-modal-header">
@@ -63,13 +70,29 @@ export default function ResumeModal({ open, onClose, onDownload }: ResumeModalPr
               </div>
 
               <div className="resume-modal-actions">
+                <div className="model-switcher" aria-label="Resume preview format">
+                  <button
+                    type="button"
+                    className={`model-tab ${viewMode === 'sheet' ? 'active' : ''}`}
+                    onClick={() => setViewMode('sheet')}
+                  >
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    className={`model-tab ${viewMode === 'pdf' ? 'active' : ''}`}
+                    onClick={() => setViewMode('pdf')}
+                  >
+                    Raw PDF
+                  </button>
+                </div>
                 <a
                   href={RESUME.resumePdfUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-secondary btn-sm"
                 >
-                  <ExternalLink size={14} /> Open Tab
+                  <ExternalLink size={14} /> Open PDF
                 </a>
                 <a
                   href={RESUME.resumePdfUrl}
@@ -92,15 +115,133 @@ export default function ResumeModal({ open, onClose, onDownload }: ResumeModalPr
             </div>
 
             <div className="resume-modal-body">
-              <iframe
-                src={`${RESUME.resumePdfUrl}#view=FitH`}
-                title={`${RESUME.name} Resume PDF`}
-                className="resume-pdf-frame"
-              />
+              {viewMode === 'sheet' ? (
+                <div className="resume-sheet-scroll">
+                  <article className="resume-sheet" aria-label="Resume document preview">
+                    <header className="rs-header">
+                      <h3 className="rs-name">{RESUME.name}</h3>
+                      <p className="rs-contact">
+                        <a href={`mailto:${RESUME.email}`}>{RESUME.email}</a>
+                        <span>|</span>
+                        <a href={`tel:${RESUME.phone.replace(/\s+/g, '')}`}>{RESUME.phone}</a>
+                        <span>|</span>
+                        <span>{RESUME.location}</span>
+                        <span>|</span>
+                        <a href={RESUME.linkedin} target="_blank" rel="noreferrer">
+                          {RESUME.linkedin}
+                        </a>
+                      </p>
+                    </header>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">SUMMARY</h4>
+                      <p className="rs-text">{RESUME.summary}</p>
+                    </section>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">EDUCATION</h4>
+                      <div className="rs-row">
+                        <strong>{RESUME.education.institution}</strong>
+                        <span className="rs-meta">
+                          Expected Graduation: {RESUME.education.expectedGraduation}
+                        </span>
+                      </div>
+                      <p className="rs-italic">{RESUME.education.degree}</p>
+                      <p className="rs-text">
+                        <strong>Relevant Coursework:</strong>{' '}
+                        {RESUME.education.coursework.join(', ')}.
+                      </p>
+                    </section>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">INTERNSHIP/TRAINING</h4>
+                      <div className="rs-row">
+                        <strong>
+                          {internship.company} | {internship.mode}
+                        </strong>
+                        <span className="rs-meta">May 2025 - July 2025</span>
+                      </div>
+                      <p className="rs-italic">{internship.role}</p>
+                      <ul className="rs-list">
+                        {internship.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">PROJECTS</h4>
+
+                      <div className="rs-subblock">
+                        <p className="rs-project-title">
+                          <strong>{datasentinel.title} - {datasentinel.subtitle}</strong>
+                        </p>
+                        <p className="rs-italic">{datasentinel.stack.join(', ')}</p>
+                        {datasentinel.githubUrl && (
+                          <p className="rs-text">
+                            <strong>GitHub:</strong>{' '}
+                            <a href={datasentinel.githubUrl} target="_blank" rel="noreferrer">
+                              {datasentinel.githubUrl}
+                            </a>
+                          </p>
+                        )}
+                        <ul className="rs-list">
+                          {datasentinel.highlights.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="rs-subblock">
+                        <p className="rs-project-title">
+                          <strong>{transport.title}</strong>
+                        </p>
+                        <p className="rs-italic">{transport.stack.join(', ')}</p>
+                        <ul className="rs-list">
+                          {transport.highlights.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </section>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">TECHNICAL SKILLS</h4>
+                      <ul className="rs-list rs-compact">
+                        {RESUME.skills.map((group) => (
+                          <li key={group.id}>
+                            <strong>{group.label}:</strong> {group.items.join(', ')}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section className="rs-section">
+                      <h4 className="rs-heading">CERTIFICATIONS</h4>
+                      <ul className="rs-list rs-compact">
+                        <li>
+                          Data Analytics Job Simulation - Deloitte Australia (large-dataset
+                          interpretation, insight communication)
+                        </li>
+                        <li>
+                          Data Science Certification - LaunchED Global (statistical analysis, data
+                          pipeline development, Python)
+                        </li>
+                      </ul>
+                    </section>
+                  </article>
+                </div>
+              ) : (
+                <iframe
+                  src={`${RESUME.resumePdfUrl}#view=FitH`}
+                  title={`${RESUME.name} Resume PDF`}
+                  className="resume-pdf-frame"
+                />
+              )}
             </div>
 
             <div className="resume-modal-footer">
-              <span>Previewing original PDF · Use Open Tab or Download if your browser blocks inline PDFs.</span>
+              <span>Original PDF attached verbatim · Click Open PDF or Download PDF for the native file.</span>
               <a
                 href={RESUME.resumePdfUrl}
                 download={RESUME.resumeFileName}
